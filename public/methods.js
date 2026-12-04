@@ -84,3 +84,51 @@ form.addEventListener('submit', (event) => {
   estimate.replaceChildren(title, reading, note);
   estimate.hidden = false;
 });
+
+const referenceForm = document.getElementById('reference-form');
+const referenceKind = document.getElementById('reference-kind');
+const referenceInput = document.getElementById('reference-mm');
+const referenceFeedback = document.getElementById('reference-feedback');
+const referenceResult = document.getElementById('reference-result');
+
+function resetReference() {
+  referenceFeedback.textContent = '';
+  referenceInput.removeAttribute('aria-invalid');
+  referenceResult.replaceChildren();
+  referenceResult.hidden = true;
+}
+referenceInput.addEventListener('input', resetReference);
+referenceKind.addEventListener('change', () => {
+  referenceInput.value = '';
+  referenceInput.placeholder = referenceKind.value === 'diameter' ? 'e.g. 17.5' : 'e.g. 55';
+  resetReference();
+});
+referenceForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  resetReference();
+  const mm = referenceInput.valueAsNumber;
+  const isDiameter = referenceKind.value === 'diameter';
+  const diameter = isDiameter ? mm : mm / Math.PI;
+  const { inRange, iso, us } = sizeFor(diameter);
+  if (!Number.isFinite(mm) || !inRange) {
+    referenceFeedback.textContent = !Number.isFinite(mm) ? 'Enter the measurement in millimetres.' :
+      isDiameter ? 'Outside the ISO 41–76 chart. Check the inside diameter and units.' :
+        'Outside the ISO 41–76 chart. Check the circumference and units.';
+    referenceInput.setAttribute('aria-invalid', 'true');
+    referenceInput.focus();
+    return;
+  }
+  const title = document.createElement('h3');
+  title.textContent = 'Chart conversion';
+  const sizes = document.createElement('p');
+  sizes.className = 'estimate-value';
+  sizes.textContent = 'ISO ' + iso.label + ' · US/Canada ≈ ' + us.label;
+  const original = document.createElement('p');
+  const displayMm = (n) => new Intl.NumberFormat(undefined, {maximumFractionDigits:2}).format(n) + ' mm';
+  original.textContent = isDiameter ? 'Entered inside diameter: ' + displayMm(mm) + ' · Calculated circumference: ≈ ' + displayMm(iso.exact) :
+    'Entered inside circumference: ' + displayMm(mm) + ' · Calculated diameter: ≈ ' + displayMm(diameter);
+  const note = document.createElement('p');
+  note.textContent = 'This converts the number you entered. It doesn’t predict fit. Check the seller’s chart, especially for wide bands.';
+  referenceResult.replaceChildren(title, sizes, original, note);
+  referenceResult.hidden = false;
+});

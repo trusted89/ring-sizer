@@ -358,3 +358,36 @@ body:has(#screen:target, #card-camera:target) .mode-links .mode-screen { backgro
   .hero-ring { overflow:visible; }
   .hero-ring text { display:none; }
 }
+
+/* Measurement illustrations teach where the two physical edges meet. */
+.masthead-tools { display:flex; align-items:center; gap:clamp(9px,2.3vw,21px); }
+.masthead-tools a { font-size:.81rem; white-space:nowrap; }
+.illustrated-steps { display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:0; margin:0 0 16px; list-style:none; }
+.illustrated-steps li { display:grid; grid-template-columns:86px 1fr; gap:10px; align-items:center; padding:8px 11px 8px 5px; background:#f6f8f3; border:1px solid var(--line); border-radius:10px; }
+.illustrated-steps strong,.illustrated-steps span { display:block; }
+.illustrated-steps span { color:var(--muted); font-size:.85rem; line-height:1.32; }
+.illustrated-steps svg,.illustrated-intro svg { display:block; width:100%; color:var(--accent); }
+.illustrated-steps svg *, .illustrated-intro svg * { stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round; }
+.illustrated-steps .ink,.illustrated-intro .ink { fill:none; stroke:currentColor; }
+.illustrated-steps .dashed { stroke-dasharray:2.3 3.2; }
+.illustrated-steps .guide { fill:none; stroke:currentColor; opacity:.35; stroke-dasharray:3 3; }
+.illustrated-steps .wash,.illustrated-intro .wash { fill:#e7efe5; stroke:currentColor; }
+.illustrated-steps .paper,.illustrated-intro .paper { fill:#fff; stroke:currentColor; }
+.illustrated-intro { display:grid; grid-template-columns:minmax(0,1fr) minmax(80px,23%); gap:10px; align-items:center; }
+.illustrated-intro > svg { margin-block:0 12px; }
+.pro-reference .eyebrow { color:var(--accent); font-size:.72rem; letter-spacing:.13em; }
+.reference-unit { display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; margin:10px 0; font-weight:650; }
+.reference-unit select { min-height:44px; font:inherit; padding:6px; color:var(--ink); background:#fff; border:1px solid #91a498; border-radius:7px; }
+#reference-mm { max-width:100%; }
+#reference-feedback:empty { display:none; }
+#reference-feedback { color:var(--stop); }
+@media (max-width:620px) {
+  .illustrated-steps { grid-template-columns:1fr; gap:6px; }
+  .illustrated-steps li { grid-template-columns:61px 1fr; padding-block:5px; }
+  .illustrated-steps strong { font-size:.89rem; }
+  .illustrated-steps span { font-size:.81rem; }
+}
+@media(max-width:370px) {
+  .masthead-tools { gap:8px; }
+  .masthead-tools a { font-size:.73rem; }
+}

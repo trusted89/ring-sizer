@@ -23,3 +23,7 @@ Reviewed December 4, 2026 against the existing Ring Sizer and two public referen
 ## What not to claim
 
 This improves workflow, not proven measurement accuracy. The photo checks and existing test assets are retained. A browser test can confirm the calculation, rendering, rejection and privacy flows, not how accurately someone physically matches a ring or prints the sheet. The existing camera-card option stays experimental. Before advertising sizing precision, compare against known-size rings and a physical gauge, including narrow and wide bands, across several phones. Use the seller’s chart for purchases.
+
+## Visual and reference pass
+
+Method diagrams now show the physical match: the card’s straight edges, the ring’s inside edge, the paper strip on a ruler, and the printed marker beside a ring. The separate size reference converts a known inside diameter or circumference without a camera. It reuses the same ISO and approximate US/Canada chart, labels user input separately from derived values, and remains out of the first-time flow. These are reference conversions, not a calibrated gauge or an accuracy claim.
