@@ -7,7 +7,7 @@
   <meta name="description" content="Find an estimated ring size using a ring you own, a paper strip and ruler, or a photo with a printable marker. Everything runs on your device.">
   <meta name="theme-color" content="#f7f7f2">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%231d5c4d' stroke-width='5'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css?v=fit-studio-v3">
+  <link rel="stylesheet" href="styles.css?v=fit-studio-v4">
 </head>
 <body>
   <header class="masthead">
@@ -19,39 +19,24 @@
 
   <main class="wrap">
     <section class="intro" aria-labelledby="page-title">
-      <div>
-        <p class="eyebrow">AT-HOME FIT GUIDE</p>
-        <h1 id="page-title">Find your ring size.</h1>
-        <p class="lede">Use a ring that fits or measure your finger. Everything stays on this device.
-          <button type="button" class="demo-link" data-sample-entry data-sample="samples/synthetic-02-ring-h3-tilt4.jpg">Try a sample photo</button></p>
-      </div>
-      <svg class="hero-ring" viewBox="14 5 212 155" role="img" aria-label="Ring with an arrow measuring across the inside edge" focusable="false">
-        <path d="M20 82.5h200M120 12v141" stroke="currentColor" opacity=".17" stroke-dasharray="2 5"/>
-        <circle cx="120" cy="82.5" r="65" fill="currentColor" opacity=".09"/>
-        <circle cx="120" cy="82.5" r="64" fill="none" stroke="currentColor" stroke-width="1.2"/>
-        <circle cx="120" cy="82.5" r="51" fill="#f7f7f2" stroke="currentColor" stroke-width="1.2"/>
-        <path d="M69 82.5h102m-102 0 7-4m-7 4 7 4m95-4-7-4m7 4-7 4" fill="none" stroke="currentColor" stroke-width="1.2"/>
-        <text x="120" y="105" fill="currentColor" font-size="9" text-anchor="middle" letter-spacing="1.2">INNER EDGE</text>
-      </svg>
+      <h1 id="page-title">Find your ring size.</h1>
     </section>
     <nav class="method-nav" aria-label="Choose a measurement method">
-      <a href="#screen" data-method="screen" aria-current="true"><span>01</span><strong>I have a ring</strong><small>Match it on your screen</small></a>
-      <a href="#finger" data-method="finger"><span>02</span><strong>No ring to measure</strong><small>Use paper and a ruler</small></a>
-      <a href="#start" data-method="start"><span>03</span><strong>Use a photo</strong><small>Printable marker or sample</small></a>
+      <a href="#screen" data-method="screen" aria-current="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="6"/></svg><strong>Ring</strong></a>
+      <a href="#finger" data-method="finger"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 19V7a3 3 0 0 1 6 0v5m0 0h2a3 3 0 0 1 3 3v4M8 15h11m-9 3h7"/></svg><strong>Finger</strong></a>
+      <a href="#start" data-method="start"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h4l2-2h4l2 2h4a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3"/></svg><strong>Photo</strong></a>
     </nav>
     <noscript><p role="status">Turn on JavaScript to use the sizing tools. The measuring instructions still work offline.</p></noscript>
     <div class="workbench">
     <section id="start" class="card start" aria-labelledby="photo-title" hidden>
       <div class="illustrated-intro">
       <div class="method-heading">
-        <p class="eyebrow">PHOTO METHOD</p>
-        <h2 id="photo-title" tabindex="-1">Measure from a photo</h2>
-        <p>Print a scale marker and photograph it beside a plain round ring. We’ll show the edge we measured or explain why the photo needs a retake.</p>
+        <h2 id="photo-title" tabindex="-1">Measure a photo</h2>
+        <p>One ring + a printed scale marker</p>
       </div><svg viewBox="0 0 190 105" role="img" aria-label="A flat ring and printed marker photographed straight from above"><rect class="wash" x="26" y="20" width="138" height="65" rx="6"/><path class="ink" d="M17 33V14h19m118 0h19v19m0 39v19h-19m-118 0H17V72"/><path class="ink" d="M42 34h40v38H42zM50 42h24v22H50zM58 49h8v8h-8z"/><circle class="paper" cx="120" cy="53" r="19"/><circle class="ink" cx="120" cy="53" r="14"/></svg>
       </div>
       <div class="photo-quick-sample">
         <div>
-          <p><strong>Try it first.</strong> The sample already includes a marker. No photo or printer needed.</p>
           <button class="btn ghost small" type="button" data-sample="samples/synthetic-02-ring-h3-tilt4.jpg">Try a sample photo</button>
           <a href="#samples">More samples</a>
         </div>
@@ -61,7 +46,7 @@
           <span class="num" aria-hidden="true">1</span>
           <div>
             <h2 id="s1">Print the marker sheet</h2>
-            <p>Use the file for <strong>your paper size</strong> and print at <strong>100% / "Actual size"</strong>. The check line on the sheet should measure 99.5–100.5&nbsp;mm.</p>
+            <p>Print at <strong>100% / Actual size</strong>. Check that the line measures 99.5–100.5&nbsp;mm.</p>
             <p class="btn-row" id="sheets">
               <a class="btn ghost small" data-paper="a4" href="sheet/ring-sheet-a4.pdf" download>A4 sheet (PDF)</a>
               <a class="btn ghost small" data-paper="letter" href="sheet/ring-sheet-letter.pdf" download>US Letter sheet (PDF)</a>
@@ -80,7 +65,7 @@
           <span class="num" aria-hidden="true">2</span>
           <div>
             <h2 id="s2">Photograph the ring</h2>
-            <p>One ring flat beside the marker. Phone level, <strong>directly above</strong>, full page width in frame.</p>
+            <p>Ring flat, phone straight above. Fit the whole page width in the frame.</p>
             <details class="inline">
               <summary>Full photo checklist</summary>
               <div class="sheet-row">
@@ -131,13 +116,12 @@
 
     <section class="card screen" id="screen" aria-labelledby="screen-title">
       <div class="method-heading">
-        <p class="eyebrow">SCREEN METHOD</p>
-        <h2 id="screen-title">Match an existing ring</h2>
-        <p>You’ll need a ring that fits and a standard bank-size card.</p>
+        <h2 id="screen-title">Match a ring</h2>
+        <p>A ring that fits + a standard bank-size card</p>
       </div>
       <ol class="illustrated-steps">
-        <li><svg viewBox="0 0 160 90" role="img" aria-label="Physical card lined up exactly with two calibration marks"><path class="guide" d="M24 18v54m112-54v54M25 16h110"/><rect class="wash" x="24" y="24" width="112" height="53" rx="8"/><path class="ink" d="M24 19v-6m112 6v-6m-110 3h108"/><rect class="ink" x="37" y="34" width="17" height="12" rx="2"/><path class="ink" d="M90 63h31"/></svg><div><strong>1. Match the card</strong><span>Line up both straight edges with the guide.</span></div></li>
-        <li><svg viewBox="0 0 160 90" role="img" aria-label="An adjustable circle sitting against the inside edge of a ring"><path class="guide" d="M20 45h120M80 9v72"/><circle class="wash" cx="80" cy="45" r="32"/><circle class="paper" cx="80" cy="45" r="23"/><path class="ink" d="M57 45h46m-46 0 6-4m-6 4 6 4m40-4-6-4m6 4-6 4"/><circle class="ink dashed" cx="80" cy="45" r="22.5"/></svg><div><strong>2. Match the inner edge</strong><span>Fit the circle inside the opening, not around the metal.</span></div></li>
+        <li><svg viewBox="0 0 160 90" role="img" aria-label="Physical card lined up exactly with two calibration marks"><path class="guide" d="M24 18v54m112-54v54M25 16h110"/><rect class="wash" x="24" y="24" width="112" height="53" rx="8"/><path class="ink" d="M24 19v-6m112 6v-6m-110 3h108"/><rect class="ink" x="37" y="34" width="17" height="12" rx="2"/><path class="ink" d="M90 63h31"/></svg><div><strong>1. Match the card</strong></div></li>
+        <li><svg viewBox="0 0 160 90" role="img" aria-label="An adjustable circle sitting against the inside edge of a ring"><path class="guide" d="M20 45h120M80 9v72"/><circle class="wash" cx="80" cy="45" r="32"/><circle class="paper" cx="80" cy="45" r="23"/><path class="ink" d="M57 45h46m-46 0 6-4m-6 4 6 4m40-4-6-4m6 4-6 4"/><circle class="ink dashed" cx="80" cy="45" r="22.5"/></svg><div><strong>2. Match the inner edge</strong></div></li>
       </ol>
       <button id="cal-open" class="btn primary" type="button">Calibrate with a card</button>
       <p id="cal-status" class="fine" role="status"></p>
@@ -145,32 +129,33 @@
         <button id="ring-open" class="btn primary" type="button">Measure ring</button>
         <p class="screen-reading" id="screen-last-reading" aria-live="polite"></p>
       </div>
-      <noscript><p>Screen measurement needs JavaScript.</p></noscript>
+      <div class="screen-extra">
+      <button type="button" class="demo-link screen-demo" data-sample-entry data-sample="samples/synthetic-02-ring-h3-tilt4.jpg">Try a sample photo</button>
       <details id="card-camera" class="camera-beta-option" hidden>
-        <summary>Try the experimental camera method</summary>
+        <summary>Camera beta</summary>
         <p class="fine">This method has been tested on simulated images, not physical rings or phones. Use a standard-size gift or membership card, not a payment card.</p>
         <button class="btn ghost" id="liveCardBtn" type="button">Use a card with the camera</button>
       </details>
+      </div>
     </section>
 
     <section class="card finger" id="finger" aria-labelledby="finger-title" hidden>
       <div class="illustrated-intro">
       <div class="method-heading">
-        <p class="eyebrow">PAPER &amp; RULER METHOD</p>
         <h2 id="finger-title">Measure your finger</h2>
-        <p>Use a narrow strip of paper, a pen and a ruler marked in millimetres. This gives a rough estimate, not an exact fit.</p>
+        <p>Paper strip + pen + ruler</p>
       </div><svg viewBox="0 0 190 105" role="img" aria-label="Paper strip marked at its overlap, then flattened against a ruler"><path class="wash" d="M34 39c0-18 25-23 36-12 10 11 2 29-13 35l-7-10c13-4 18-14 10-20-7-5-15 1-15 8z"/><path class="ink" d="M48 50l8 9m36-17h48m-7-5 7 5-7 5"/><path class="wash" d="M29 76h132v16H29z"/><path class="ink" d="M39 76v8m16-8v5m16-5v8m16-8v5m16-5v8m16-8v5m16-5v8m16-8v5"/><path class="ink" d="M45 65h93m-93-5v10m93-10v10"/></svg>
       </div>
       <ol class="method-steps">
-        <li>Wrap the strip around the base of the finger. Keep it snug, not tight.</li>
-        <li>Mark where it overlaps, then lay it flat and measure to the mark.</li>
-        <li>Measure twice and check that the loop can pass over your knuckle.</li>
+        <li>Wrap it snugly around your finger.</li>
+        <li>Mark the overlap and measure the strip in mm.</li>
+        <li>Check it fits over your knuckle.</li>
       </ol>
       <form id="finger-form" novalidate>
-        <label for="circumference"><strong>Length around your finger (mm)</strong></label>
+        <label for="circumference"><strong>Circumference (mm)</strong></label>
         <div class="finger-controls">
           <span class="mm-field"><input id="circumference" type="number" min="41" max="76" step="any" inputmode="decimal" placeholder="e.g. 55" required aria-describedby="finger-feedback"><span aria-hidden="true">mm</span></span>
-          <button class="btn primary" type="submit">Estimate my size</button>
+          <button class="btn primary" type="submit">Get size</button>
         </div>
         <p id="finger-feedback" class="fine" role="status"></p>
       </form>
@@ -179,10 +164,8 @@
     <section id="result" class="card result" hidden aria-live="polite" tabindex="-1"></section>
 
     </div>
-    <section class="card reference pro-reference" id="reference-tools" aria-labelledby="reference-title">
-      <p class="eyebrow">QUICK REFERENCE</p>
-      <h2 id="reference-title">Already have a reading?</h2>
-      <p>Convert a measurement from calipers, a ring gauge or a sizing strip. No photo or screen calibration needed.</p>
+    <details class="card reference pro-reference" id="reference-tools">
+      <summary>Size reference</summary>
       <details id="reference-converter">
         <summary>Convert a measurement</summary>
         <form id="reference-form" novalidate>
@@ -199,17 +182,17 @@
         <section class="finger-result" id="reference-result" aria-label="Converted ring size" aria-live="polite" hidden></section>
       </details>
       <details>
-        <summary>Open the size chart and conversion notes</summary>
+        <summary>Open the size chart</summary>
         <p><strong>Table:</strong> ISO 8653:2016, <em>Jewellery — Ring-sizes — Definition, measurement and designation</em>. The ISO ring size is the inner circumference in millimetres.</p>
         <p><strong>Rounding rule:</strong> size = π × inner diameter, rounded to the nearest whole millimetre (exact halves round up). When the uncertainty spans more than one size, the range is shown.</p>
         <p><strong>US/Canada equivalent</strong> (secondary): inner diameter = 11.63&nbsp;mm + 0.8128&nbsp;mm × size, rounded to the nearest half size. Source: published North American scale as given in <a href="https://en.wikipedia.org/wiki/Ring_size" rel="noopener">Wikipedia, "Ring size"</a>.</p>
         <p class="fine">ISO source: <a href="https://www.iso.org/standard/65408.html" rel="noopener">iso.org/standard/65408.html</a>. Table covers ISO 41–76; outside it only the diameter is reported.</p>
         <div class="table-scroll"><table id="sizeTable"><thead><tr><th>ISO size</th><th>Inner Ø (mm)</th><th>Ø range rounded to this size</th><th>US ≈</th></tr></thead><tbody></tbody></table></div>
       </details>
-    </section>
-    <section class="card reference" id="size-guide" aria-labelledby="s5">
-      <h2 id="s5">Before you order</h2>
-      <p>Measure twice and compare the estimate with the seller’s chart. Wide bands and larger knuckles can change the fit.</p>
+    </details>
+    <details class="card reference sizing-help" id="size-guide">
+      <summary>Sizing guide</summary>
+      <p>Measure twice and check the seller’s chart before ordering.</p>
       <details>
         <summary>Supported conditions</summary>
         <ul>
@@ -242,7 +225,7 @@
         <p>All computation runs in your browser, so there is <strong>no per-image variable cost</strong>: no recognition API, no model inference fee, no paid intermediary, and retakes cost nothing. The processing time shown with each result is measured on your device.</p>
         <p>Hosting is separate: static files on Cloudflare. The one-off download of the measurement engine is about 3.7&nbsp;MB (13&nbsp;MB uncompressed) and is cached by the browser afterwards.</p>
       </details>
-    </section>
+    </details>
   </main>
 
   <dialog id="cal-dialog" class="cal-dialog" aria-labelledby="cal-title" aria-describedby="cal-help">
@@ -327,11 +310,12 @@
   </div>
 
   <footer class="wrap foot">
-    <p>Ring Sizer <span>·</span> Measurements stay on your device.</p><p>Photo processing uses <a href="https://opencv.org/" rel="noopener">OpenCV.js</a> (Apache-2.0).</p>
+    <p>Measurements stay on your device.</p>
+    <p>Built with <a href="https://opencv.org/" rel="noopener">OpenCV.js</a></p>
   </footer>
 
-  <script type="module" src="app.js?v=fit-studio-v3"></script>
-  <script type="module" src="methods.js?v=fit-studio-v3"></script>
+  <script type="module" src="app.js?v=fit-studio-v4"></script>
+  <script type="module" src="methods.js?v=fit-studio-v4"></script>
   <script type="module" src="screen-sizing.js?v=fit-pad-v1"></script>
 </body>
 </html>

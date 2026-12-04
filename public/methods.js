@@ -23,6 +23,7 @@ function updateMethod() {
     sections[i].hidden = sections[i].id !== active;
   });
   samples.hidden = active !== 'start' || hash !== 'samples';
+  if (hash === 'size-guide' || hash === 'reference-tools') document.getElementById(hash).open = true;
   if (hash === 'samples' || hash === 'card-camera') {
     const target = document.getElementById(hash);
     if (hash === 'card-camera' && !target.hidden) target.open = true;

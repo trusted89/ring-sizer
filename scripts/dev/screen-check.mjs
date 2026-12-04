@@ -125,7 +125,7 @@ try {
   const engineRequests = [];
   finger.on('request', request => { if (request.url().includes('opencv.js')) engineRequests.push(request.url()); });
   await finger.goto(url + '/#finger');
-  await finger.getByRole('button', { name: 'Estimate my size' }).click();
+  await finger.getByRole('button', { name: 'Get size' }).click();
   assert.equal(await finger.locator('#circumference').getAttribute('aria-invalid'), 'true');
   await finger.locator('#circumference').fill('80');
   await finger.locator('#circumference').press('Enter');
@@ -137,7 +137,7 @@ try {
   assert.equal(await finger.locator('#finger-result').isVisible(), false);
   await finger.getByRole('link', { name: 'Sizing guide' }).click();
   assert.equal(await finger.locator('#finger').isVisible(), true, 'guide leaves method selection intact');
-  await finger.getByRole('link', { name: /I have a ring/ }).click();
+  await finger.getByRole('link', { name: 'Ring', exact: true }).click();
   assert.equal(await finger.locator('#finger').isVisible(), false);
   assert.equal(await finger.locator('#screen').isVisible(), true);
   await finger.goBack();
@@ -163,7 +163,7 @@ try {
   await known.press('Enter');
   assert.match(await finger.locator('#reference-feedback').textContent(), /Outside the ISO 41–76 chart/);
   assert.equal(await finger.locator('#reference-result').isVisible(), false);
-  await finger.getByText('Open the size chart and conversion notes', {exact:true}).click();
+  await finger.getByText('Open the size chart', {exact:true}).click();
   assert.equal(await finger.locator('#sizeTable tbody tr').count(), 36);
   assert.ok(await finger.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
   assert.deepEqual(engineRequests, [], 'size reference must not load photo tools');
@@ -171,7 +171,7 @@ try {
   const photo = await browser.newPage({ viewport: { width: 390, height: 844 } });
   await photo.goto(url);
   assert.equal(await photo.locator('#screen').isVisible(), true);
-  await photo.getByRole('link', { name: /Use a photo/ }).click();
+  await photo.getByRole('link', { name: 'Photo', exact: true }).click();
   assert.equal(new URL(photo.url()).hash, '#start');
   await photo.getByRole('link', { name: 'More samples' }).click();
   assert.equal(new URL(photo.url()).hash, '#samples');
@@ -197,7 +197,7 @@ try {
   await demo.getByRole('button', {name:'Try a sample photo',exact:true}).click();
   assert.equal(new URL(demo.url()).hash, '#start');
   await demo.waitForFunction(() => window.__lastResult?.status === 'ok', null, {timeout:15000});
-  await demo.getByRole('link', {name:/I have a ring/}).click();
+  await demo.getByRole('link', {name:'Ring',exact:true}).click();
   assert.equal(await demo.locator('#result').isVisible(), false);
   assert.equal(await demo.locator('#screen').isVisible(), true);
   console.log('PASS: calibration geometry, fit and reload, finger validation, method history, lazy loading, and all four sample outcomes.');
