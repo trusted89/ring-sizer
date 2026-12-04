@@ -19,6 +19,7 @@
     "playwright-core": "^1.65.0",
     "sharp": "^0.35.5"
   },
+  "license": "MIT",
   "type": "module",
   "private": true
 }

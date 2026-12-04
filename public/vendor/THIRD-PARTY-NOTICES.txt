@@ -1,0 +1,6 @@
+OpenCV.js
+
+The opencv.js file is an unmodified distribution of @techstark/opencv-js
+from https://github.com/TechStark/opencv-js. OpenCV upstream is
+https://github.com/opencv/opencv. See LICENSE-OpenCV.txt for the Apache
+License, Version 2.0. This bundle remains under its upstream license.

@@ -138,3 +138,9 @@ scripts/           make_sheet.py, synth.py, run-tests.mjs, dev/ (debugging aids)
 test-set/          ground-truth.csv, synthetic/, photos/, results.md
 wrangler.jsonc     Cloudflare Pages config (deploy steps: DEPLOY.md)
 ```
+
+## License and contributions
+
+The original Ring Sizer software and its documentation are licensed under the [MIT License](LICENSE). The bundled OpenCV.js code is third-party software under [Apache 2.0](public/vendor/LICENSE-OpenCV.txt); it is not relicensed under MIT. Real test photos under `test-set/photos/` and the linked video walkthrough are not included in the MIT grant.
+
+Feedback and pull requests are welcome. For sizing feedback, include the measurement method, device or browser, and a known size if available. Do not include private photos or account details.
