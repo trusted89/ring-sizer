@@ -579,7 +579,7 @@ function render(res) {
     return;
   }
   document.querySelectorAll('#sizeTable tr.hit').forEach((r) => r.classList.remove('hit'));
-  let html = BAR;
+  let html = '';
   if (res.status === 'ok') {
     const u = res.uncertaintyMm;
     const sz = sizeFor(res.diameterMm, res.uncertaintyMm);
@@ -607,8 +607,9 @@ function render(res) {
     if (current.fromLive && r.code === 'LOW_RES') html += `<p class="notes" style="padding-left:12px">The live camera on this phone gives a small picture (${current.canvas.width} × ${current.canvas.height} px). Keep the phone where it was and use "Choose another photo" to take the photo with the phone's own camera.</p>`;
     if (res.overlay.marker || res.overlay.candidates) html += viewsHtml(res);
   }
-  html += checksHtml(res) + meterHtml();
-  html += `<p class="fine" style="margin-top:10px">Photo: ${esc(current.name)} · ${current.canvas.width} × ${current.canvas.height} px</p>`;
+  html += BAR;
+  html += '<details class="result-checks"><summary>Photo and measurement details</summary>' + checksHtml(res) + meterHtml();
+  html += `<p class="fine" style="margin-top:10px">Photo: ${esc(current.name)} · ${current.canvas.width} × ${current.canvas.height} px</p></details>`;
   showResult(html);
   paintViews(res);
   out.querySelectorAll('[data-choose]').forEach((b) => b.addEventListener('click', () => choose(+b.dataset.choose)));

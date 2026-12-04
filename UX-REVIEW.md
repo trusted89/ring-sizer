@@ -14,7 +14,7 @@ Reviewed December 4, 2026 against the existing Ring Sizer and two public referen
 
 ## Product and implementation
 
-- Open with the screen method for an existing ring; show “No ring to measure” and “Use a photo” as parallel routes. On phones and desktops the same three tasks are available. The diagram teaches inside rather than outside diameter.
+- Open with the screen method for an existing ring; show “Finger” and “Photo” as parallel routes. On phones and desktops the same three tasks are available. The diagram teaches inside rather than outside diameter.
 - Keep the card calibration, fitting guardrails, stored calibration and image measurement algorithms intact. The paper-and-ruler route only converts a user-entered circumference on the supported size chart and never invents a confidence interval.
 - Keep the photo wizard, four samples, print-size correction and camera opt-in. Download OpenCV only when an actual photo or live camera path needs it. Leave unclear photos unmeasured.
 - Keep the tool free of account creation, analytics integrations and image uploads. Label results estimates and put the seller-chart check next to the answer, not only in the notes.
@@ -27,3 +27,7 @@ This improves workflow, not proven measurement accuracy. The photo checks and ex
 ## Visual and reference pass
 
 Method diagrams now show the physical match: the card’s straight edges, the ring’s inside edge, the paper strip on a ruler, and the printed marker beside a ring. The separate size reference converts a known inside diameter or circumference without a camera. It reuses the same ISO and approximate US/Canada chart, labels user input separately from derived values, and remains out of the first-time flow. These are reference conversions, not a calibrated gauge or an accuracy claim.
+
+## Minimal visual pass
+
+The public entry leads with Ring, Finger and Photo. The current method has one action and a diagram sized to teach the physical match rather than a long introduction. Reference conversions, the full sizing chart, and calibration or photo caveats remain reachable without competing with the first action. Photo results lead with the reading or retake, with processing and detailed checks behind a disclosure. The site remains static and client-side; this visual redesign does not change repository visibility or licensing.
