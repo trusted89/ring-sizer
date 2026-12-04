@@ -12,6 +12,10 @@ class Element extends EventTarget {
   files = [];
   style = {};
   focus() {}
+  scrollIntoView() {}
+  replaceChildren() { this.innerHTML = ''; }
+  remove() {}
+  hasAttribute() { return false; }
   setAttribute() {}
   toggleAttribute() {}
   showModal() { this.open = true; }
@@ -101,6 +105,6 @@ click('#liveCancel');
 releaseCamera({getTracks:()=>[{stop:()=>stopped++}]});
 await flush();
 assert.equal(stopped, 2);
-releaseEngine();
+assert.equal(releaseEngine, undefined, "the engine should not load for cancelled or invalid input");
 await flush();
 console.log('PASS: invalid print scale isolates user photos, latest input wins, and a cancelled late camera stream is stopped.');
