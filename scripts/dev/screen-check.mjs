@@ -130,7 +130,7 @@ try {
   await finger.locator('#circumference').fill('80');
   await finger.locator('#circumference').press('Enter');
   assert.match(await finger.locator('#finger-feedback').textContent(), /41–76 mm/);
-  await finger.locator('#circumference').fill('55');
+  await finger.locator('#circumference').fill('54.5');
   await finger.locator('#circumference').press('Enter');
   assert.match(await finger.locator('#finger-result').textContent(), /ISO 55 · US\/Canada ≈ 7/);
   await finger.locator('#circumference').fill('56');
@@ -155,9 +155,10 @@ try {
   await ref.getByLabel('Measurement type').selectOption('circumference');
   assert.equal(await known.inputValue(), '');
   assert.equal(await finger.locator('#reference-result').isVisible(), false);
-  await known.fill('55');
+  await known.fill('54.5');
   await known.press('Enter');
-  assert.match(await finger.locator('#reference-result').textContent(), /Entered inside circumference: 55 mm/);
+  assert.match(await finger.locator('#reference-result').textContent(), /ISO 55/);
+  assert.match(await finger.locator('#reference-result').textContent(), /Entered inside circumference: 54.5 mm/);
   await known.fill('99');
   await known.press('Enter');
   assert.match(await finger.locator('#reference-feedback').textContent(), /Outside the ISO 41–76 chart/);

@@ -1,4 +1,4 @@
-import { sizeFor, TABLE } from './sizing.js';
+import { sizeFor, sizeForCircumference, TABLE } from './sizing.js?v=circumference-v1';
 
 const links = [...document.querySelectorAll('[data-method]')];
 const sections = links.map((link) => document.getElementById(link.dataset.method));
@@ -73,7 +73,7 @@ form.addEventListener('submit', (event) => {
     input.focus();
     return;
   }
-  const { iso, us } = sizeFor(mm / Math.PI);
+  const { iso, us } = sizeForCircumference(mm);
   const title = document.createElement('h3');
   title.textContent = 'Estimated size';
   const reading = document.createElement('p');
@@ -109,7 +109,7 @@ referenceForm.addEventListener('submit', (event) => {
   const mm = referenceInput.valueAsNumber;
   const isDiameter = referenceKind.value === 'diameter';
   const diameter = isDiameter ? mm : mm / Math.PI;
-  const { inRange, iso, us } = sizeFor(diameter);
+  const { inRange, iso, us } = isDiameter ? sizeFor(diameter) : sizeForCircumference(mm);
   if (!Number.isFinite(mm) || !inRange) {
     referenceFeedback.textContent = !Number.isFinite(mm) ? 'Enter the measurement in millimetres.' :
       isDiameter ? 'Outside the ISO 41–76 chart. Check the inside diameter and units.' :
