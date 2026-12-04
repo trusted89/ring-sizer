@@ -2,8 +2,9 @@ import { sizeFor } from './sizing.js';
 
 export const CARD_WIDTH_MM = 85.60;
 export const CARD_SHORT_MM = 53.98;
+export const RULER_MM = 50;
 const DEFAULT_SHORT_VIEW_WIDTH = 520;
-const validReference = (mm) => mm === CARD_SHORT_MM || mm === CARD_WIDTH_MM;
+const validReference = (mm) => mm === CARD_SHORT_MM || mm === CARD_WIDTH_MM || mm === RULER_MM;
 // CSS 96 px/in is a useful starting estimate, never a physical calibration.
 export const FIT_SESSION_KEY = 'ringSizer.activeFitting.v1';
 export const CALIBRATION_KEY = 'ringSizer.screenCalibration.v3';
@@ -25,6 +26,8 @@ function setupScreen() {
   const line = get('cal-line');
   const card = get('cal-card-shape');
   const guide = get('cal-guide-note');
+  const help = get('cal-help');
+  const widthControl = get('cal-width');
   const open = get('cal-open');
   const confirm = get('cal-confirm');
   const diameter = get('screen-diameter');
@@ -40,7 +43,7 @@ function setupScreen() {
     window.screen.orientation?.angle ?? window.orientation ?? 0,
   ].join(':');
   const MIN_LINE = 100;
-  const DEFAULT_GUIDE = 'Only the right mark moves. Use the arrow keys for fine adjustment.';
+  const DEFAULT_GUIDE = '';
   const referenceInputs = [...document.querySelectorAll('[name=cal-reference]')];
   let referenceMm = CARD_WIDTH_MM;
   let width = START_LINE_PX;
@@ -48,6 +51,10 @@ function setupScreen() {
     referenceMm = mm;
     for (const input of referenceInputs) input.checked = Number(input.value) === mm;
     width = startLineFor(mm);
+    const ruler = mm === RULER_MM;
+    if (ruler) card.classList.add('fit-ruler');
+    else card.classList.remove('fit-ruler');
+    help.textContent = ruler ? 'Lay a ruler below the marks. Match 0 and 5 cm.' : 'Lay a card on your screen. Look straight down and match its edges to the marks.';
   };
   let calibrated = null;
   let lastGeometry = geometry();
@@ -108,7 +115,7 @@ function setupScreen() {
     if (savedCalibrations.size > 8) savedCalibrations.delete(savedCalibrations.keys().next().value);
     try { window.localStorage.setItem(CALIBRATION_KEY, JSON.stringify([...savedCalibrations.values()])); } catch { /* memory still works */ }
   };
-  const updateOpenLabel = () => { open.textContent = calibrated ? 'Recalibrate with a card' : 'Calibrate with a card'; };
+  const updateOpenLabel = () => { open.textContent = calibrated ? 'Recalibrate screen' : 'Calibrate screen'; };
   const applyCalibration = (value, saved = false) => {
     calibrated = value;
     fitConfirmed = false;
@@ -122,15 +129,17 @@ function setupScreen() {
     draw();
   };
 
-  const maxWidth = () => Math.min(1000, stage.clientWidth - 14);
+  const maxWidth = () => Math.min(1000, stage.clientWidth - 26);
   const draw = () => {
     if (dialog.open) {
       const max = maxWidth();
-      confirm.disabled = max < MIN_LINE;
+      confirm.disabled = widthControl.disabled = max < MIN_LINE;
+      widthControl.max = String(Math.max(MIN_LINE, max));
       width = max < MIN_LINE ? 0 : Math.max(MIN_LINE, Math.min(width, max));
+      widthControl.value = String(width || MIN_LINE);
       line.style.width = card.style.width = width + 'px';
       const otherEdgeMm = referenceMm === CARD_SHORT_MM ? CARD_WIDTH_MM : CARD_SHORT_MM;
-      card.style.height = width * otherEdgeMm / referenceMm + 'px';
+      card.style.height = (referenceMm === RULER_MM ? 56 : width * otherEdgeMm / referenceMm) + 'px';
       card.hidden = width === 0;
       if (max < MIN_LINE) guide.textContent = 'This view is too narrow. Try a larger screen.';
     }
@@ -164,20 +173,20 @@ function setupScreen() {
     const current = geometry();
     if (current !== lastGeometry) {
       lastGeometry = current;
-      if (calibrated) invalidate('The screen or zoom changed. Match your card again before measuring.');
+      if (calibrated) invalidate('The screen or zoom changed. Calibrate again before measuring.');
       if (!dialog.open) {
         const saved = restoreFor(current);
         if (saved) applyCalibration(saved, true);
       }
       if (dialog.open) {
         width = startLineFor(referenceMm);
-        guide.textContent = 'Screen scale changed. Line both card edges up again.';
+        guide.textContent = 'Screen scale changed. Line the marks up again.';
       }
     }
     if (dialog.open) {
       const stageWidth = stage.clientWidth;
       if (lastStageWidth !== null && lastStageWidth !== stageWidth) {
-        guide.textContent = 'The guide moved. Line both card edges up again.';
+        guide.textContent = 'The guide moved. Line the marks up again.';
       }
       lastStageWidth = stageWidth;
     }
@@ -239,6 +248,14 @@ function setupScreen() {
     width += delta;
     draw();
   };
+  widthControl.addEventListener('input', () => {
+    const next = Number(widthControl.value);
+    const previous = lastGeometry;
+    checkGeometry();
+    if (!dialog.open || previous !== lastGeometry || widthControl.disabled || !Number.isFinite(next)) return;
+    width = next;
+    draw();
+  });
   open.addEventListener('click', () => {
     checkGeometry();
     setReference(calibrated?.referenceMm ?? (window.innerWidth < DEFAULT_SHORT_VIEW_WIDTH ? CARD_SHORT_MM : CARD_WIDTH_MM));

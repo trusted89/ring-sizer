@@ -7,7 +7,7 @@
   <meta name="description" content="Find an estimated ring size using a ring you own, a paper strip and ruler, or a photo with a printable marker. Everything runs on your device.">
   <meta name="theme-color" content="#f7f7f2">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%231d5c4d' stroke-width='5'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css?v=fit-studio-v4">
+  <link rel="stylesheet" href="styles.css?v=guided-fit-v2">
 </head>
 <body>
   <header class="masthead">
@@ -123,7 +123,7 @@
         <li><svg viewBox="0 0 160 90" role="img" aria-label="Physical card lined up exactly with two calibration marks"><path class="guide" d="M24 18v54m112-54v54M25 16h110"/><rect class="wash" x="24" y="24" width="112" height="53" rx="8"/><path class="ink" d="M24 19v-6m112 6v-6m-110 3h108"/><rect class="ink" x="37" y="34" width="17" height="12" rx="2"/><path class="ink" d="M90 63h31"/></svg><div><strong>1. Match the card</strong></div></li>
         <li><svg viewBox="0 0 160 90" role="img" aria-label="An adjustable circle sitting against the inside edge of a ring"><path class="guide" d="M20 45h120M80 9v72"/><circle class="wash" cx="80" cy="45" r="32"/><circle class="paper" cx="80" cy="45" r="23"/><path class="ink" d="M57 45h46m-46 0 6-4m-6 4 6 4m40-4-6-4m6 4-6 4"/><circle class="ink dashed" cx="80" cy="45" r="22.5"/></svg><div><strong>2. Match the inner edge</strong></div></li>
       </ol>
-      <button id="cal-open" class="btn primary" type="button">Calibrate with a card</button>
+      <button id="cal-open" class="btn primary" type="button">Calibrate screen</button>
       <p id="cal-status" class="fine" role="status"></p>
       <div id="screen-fit" hidden>
         <button id="ring-open" class="btn primary" type="button">Measure ring</button>
@@ -228,57 +228,72 @@
     </details>
   </main>
 
-  <dialog id="cal-dialog" class="cal-dialog" aria-labelledby="cal-title" aria-describedby="cal-help">
+  <dialog id="cal-dialog" class="cal-dialog guided-fit" aria-labelledby="cal-title" aria-describedby="cal-help">
     <div class="cal-panel">
-      <div class="cal-heading">
-        <h2 id="cal-title">Match your card</h2>
+      <header class="cal-heading fit-heading">
+        <div><p class="fit-step">Step 1 of 2 <span aria-hidden="true">● ○</span></p><h2 id="cal-title">Set the scale</h2></div>
         <button id="cal-cancel" class="btn ghost small" type="button" autofocus>Cancel</button>
-      </div>
-      <p id="cal-help">Lay your card flat just below the marks. Line up the left edges. Move the right mark to the card’s straight edge.</p>
-      <fieldset class="cal-reference">
-        <legend>Which card edge runs left to right?</legend>
-        <label><input type="radio" name="cal-reference" value="53.98"> Upright card (short edge)</label>
-        <label><input type="radio" name="cal-reference" value="85.6"> Sideways card (long edge)</label>
-      </fieldset>
-      <p class="cal-note" id="cal-guide-note" role="status">Only the right mark moves. Use the arrow keys for fine adjustment.</p>
-      <div class="cal-steps" aria-label="Adjust the right mark">
-        <button class="btn ghost small" type="button" data-adjust="-10" aria-label="Make the guide shorter (large step)">−−</button>
-        <button class="btn ghost small" type="button" data-adjust="-1" aria-label="Make the guide shorter (small step)">−</button>
-        <button class="btn ghost small" type="button" data-adjust="1" aria-label="Make the guide longer (small step)">+</button>
-        <button class="btn ghost small" type="button" data-adjust="10" aria-label="Make the guide longer (large step)">++</button>
-      </div>
-      <button id="cal-confirm" class="btn primary" type="button">Both card edges line up</button>
-      <div class="cal-area" id="cal-stage" aria-hidden="true">
-        <div id="cal-line"></div>
-        <div class="cal-card-shape" id="cal-card-shape">
-          <span class="cal-card-chip"></span>
-          <span class="cal-card-stripe"></span>
-          <svg class="cal-card-cue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-            <path d="M12 20V4m-5 5 5-5 5 5"/>
-          </svg>
+      </header>
+      <p id="cal-help" class="fit-help">Lay a card on your screen. Look straight down and match its edges to the marks.</p>
+      <div class="fit-workspace">
+        <div class="fit-stage-column">
+          <div class="cal-area" id="cal-stage" aria-hidden="true">
+            <div id="cal-line"></div>
+            <div class="cal-card-shape" id="cal-card-shape">
+              <span class="cal-card-chip"></span>
+              <span class="cal-card-stripe"></span>
+              <svg class="cal-card-cue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <path d="M12 20V4m-5 5 5-5 5 5"/>
+              </svg>
+              <span class="card-place-label">Place card here</span>
+              <span class="ruler-place-label">0 <span>5 cm</span></span>
+            </div>
+          </div>
+        </div>
+        <div class="fit-controls-panel">
+          <fieldset class="cal-reference">
+            <legend>Use a card or ruler</legend>
+            <label><input type="radio" name="cal-reference" value="53.98" aria-label="Upright card (short edge)"><span>Upright</span></label>
+            <label><input type="radio" name="cal-reference" value="85.6" aria-label="Sideways card (long edge)"><span>Sideways</span></label>
+            <label><input type="radio" name="cal-reference" value="50" aria-label="Ruler (5 cm)"><span>Ruler</span></label>
+          </fieldset>
+          <label class="screen-label fit-control-label" for="cal-width">Move the right mark</label>
+          <div class="fit-adjust">
+            <button class="btn ghost small" type="button" data-adjust="-1" aria-label="Make the guide shorter (small step)">−</button>
+            <input type="range" id="cal-width" min="100" max="340" value="204" step="1">
+            <button class="btn ghost small" type="button" data-adjust="1" aria-label="Make the guide longer (small step)">+</button>
+          </div>
+          <p class="cal-note" id="cal-guide-note" role="status"></p>
+          <button id="cal-confirm" class="btn primary fit-next" type="button">The marks line up</button>
         </div>
       </div>
     </div>
   </dialog>
 
-  <dialog id="ring-dialog" class="cal-dialog ring-dialog" aria-labelledby="ring-fit-title" aria-describedby="ring-fit-help">
+  <dialog id="ring-dialog" class="cal-dialog ring-dialog guided-fit" aria-labelledby="ring-fit-title" aria-describedby="ring-fit-help">
     <div class="cal-panel">
-      <div class="cal-heading">
-        <h2 id="ring-fit-title" tabindex="-1" autofocus>2. Match the inside of your ring</h2>
+      <header class="cal-heading fit-heading">
+        <div><p class="fit-step">Step 2 of 2 <span aria-hidden="true">● ●</span></p><h2 id="ring-fit-title" tabindex="-1" autofocus>Match your ring</h2></div>
         <button id="ring-exit" class="btn ghost small" type="button">Exit fitting</button>
+      </header>
+      <p id="ring-fit-help" class="fit-help">Remove the card. Place your ring flat and look straight down. Match the circle to the <strong>inside edge</strong>.</p>
+      <div class="fit-workspace">
+        <div class="fit-stage-column">
+          <div class="screen-track ring-track locked-ring-stage" id="ring-stage" aria-hidden="true"><div id="screen-circle"></div></div>
+        </div>
+        <div class="fit-controls-panel">
+          <label class="screen-label fit-control-label" for="screen-diameter">Adjust the circle</label>
+          <div class="fit-adjust">
+            <button class="btn ghost small" type="button" data-nudge="screen-diameter" data-step="-1" aria-label="Make ring circle smaller">−</button>
+            <input type="range" id="screen-diameter" min="12" max="26" value="17.5" step="0.1">
+            <button class="btn ghost small" type="button" data-nudge="screen-diameter" data-step="1" aria-label="Make ring circle larger">+</button>
+          </div>
+          <p id="ring-space-note" class="fine" role="status" hidden>The circle doesn’t fit in this view. Widen the window or restore your zoom.</p>
+          <button id="ring-confirm" class="btn primary fit-next" type="button">The circle fits <span aria-hidden="true">→</span></button>
+          <p class="screen-reading" id="screen-reading" aria-live="polite"></p>
+          <p class="fine fit-caution">Estimate only. Check the seller’s size chart before ordering.</p>
+        </div>
       </div>
-      <p id="ring-fit-help">Remove the card. Rest a plain round ring on the circle and look straight down. Match the <strong>inside edge</strong>, not the metal outside. Don’t press the ring into the screen.</p>
-      <label class="screen-label" for="screen-diameter">Adjust the circle to match the ring opening</label>
-      <div class="screen-controls">
-        <button class="btn ghost small" type="button" data-nudge="screen-diameter" data-step="-1" aria-label="Make ring circle smaller">−</button>
-        <input type="range" id="screen-diameter" min="12" max="26" value="17.5" step="0.1">
-        <button class="btn ghost small" type="button" data-nudge="screen-diameter" data-step="1" aria-label="Make ring circle larger">+</button>
-      </div>
-      <button id="ring-confirm" class="btn primary" type="button">The circle fits</button>
-      <p id="ring-space-note" class="fine" role="status" hidden>The full circle does not fit in this view. Widen the browser or return to your original zoom.</p>
-      <div class="screen-track ring-track locked-ring-stage" id="ring-stage" aria-hidden="true"><div id="screen-circle"></div></div>
-      <p class="screen-reading" id="screen-reading" aria-live="polite"></p>
-      <p class="fine">This is a manual estimate. Repeat the match and check the seller’s size chart before ordering.</p>
     </div>
   </dialog>
 
@@ -316,6 +331,6 @@
 
   <script type="module" src="app.js?v=fit-studio-v4"></script>
   <script type="module" src="methods.js?v=fit-studio-v4"></script>
-  <script type="module" src="screen-sizing.js?v=fit-pad-v1"></script>
+  <script type="module" src="screen-sizing.js?v=guided-fit-v2"></script>
 </body>
 </html>

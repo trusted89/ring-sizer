@@ -444,3 +444,145 @@ body { background: #f8f8f4; }
   .illustrated-steps li { padding-inline:3px; }
   .illustrated-steps svg { height:70px; }
 }
+
+/* One physical action per screen. The fixed left mark never follows the slider. */
+.guided-fit {
+  width: min(920px, calc(100% - 42px));
+  max-width: none;
+  height: auto;
+  max-height: calc(100dvh - 44px);
+  margin: auto;
+  border: 1px solid #dce4da;
+  border-radius: 24px;
+  background: #f9faf6;
+  box-shadow: 0 22px 80px #18282024;
+  scrollbar-gutter: auto;
+}
+.guided-fit::backdrop { background: #25353060; }
+.guided-fit .cal-panel { max-width:none; padding:28px; }
+.guided-fit .fit-heading { align-items:center; gap:12px; }
+.guided-fit .fit-heading h2 {
+  font: 400 clamp(1.95rem,6vw,3.2rem)/1.02 Georgia,serif;
+  letter-spacing: -.045em;
+  margin: 0;
+}
+.guided-fit .fit-step {
+  margin:0 0 6px;
+  color:#3b6554;
+  font-size:.73rem;
+  font-weight:720;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+}
+.fit-step span { margin-left:6px; font-size:.62rem; letter-spacing:.22em; }
+.guided-fit .fit-help { margin:10px 0 18px; color:var(--muted); max-width:63ch; }
+.fit-workspace { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(220px,1fr); gap:17px; align-items:start; }
+.fit-stage-column { min-width:0; }
+.guided-fit .cal-area,.guided-fit .ring-stage,.guided-fit .locked-ring-stage {
+  margin:0;
+  width:100%;
+  border:1px solid #dce6db;
+  border-radius:17px;
+  background-color:#edf3ec;
+}
+.guided-fit .cal-area {
+  padding: 18px 13px 12px;
+  min-height: 222px;
+  background-image: radial-gradient(#759c8537 0.75px,transparent 0.75px);
+  background-size:16px 16px;
+}
+.guided-fit #cal-line {
+  position:relative;
+  height:17px;
+  background:linear-gradient(#2a694e,#2a694e) center 7px / 100% 2px no-repeat;
+  border:solid #2a694e;
+  border-width:0 2px;
+}
+.guided-fit #cal-line::before,.guided-fit #cal-line::after {
+  content:"";
+  position:absolute;
+  top:4px;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#2a694e;
+}
+.guided-fit #cal-line::before { left:-4px; }
+.guided-fit #cal-line::after { right:-4px; }
+.guided-fit .cal-card-shape {
+  display:grid;
+  place-items:center;
+  border:1.5px dashed #6d9580;
+  background:#f5faf3;
+  color:#3b7259;
+  opacity:1;
+}
+.guided-fit .card-place-label {
+  padding:0 8px;
+  font-size:.83rem;
+  text-align:center;
+  color:#3b6554;
+  font-weight:620;
+}
+.guided-fit .cal-card-chip { opacity:.72; }
+.guided-fit .cal-card-stripe { opacity:.66; }
+.guided-fit .cal-card-cue { top:12px; }
+.guided-fit .locked-ring-stage {
+  min-height:max(244px,var(--ring-maximum-px,0px));
+  background-image:linear-gradient(#a3b8a9a8,#a3b8a9a8),linear-gradient(90deg,#a3b8a9a8,#a3b8a9a8);
+  background-size:1px 70%,70% 1px;
+  background-repeat:no-repeat;
+  background-position:center;
+}
+.guided-fit #screen-circle {
+  border:2px solid #245b42;
+  background:#f7fbf5;
+  box-shadow: inset 0 0 0 4px #dbe9dc;
+}
+.guided-fit .fit-controls-panel { padding:16px; border:1px solid #dce6db; border-radius:17px; background:#fff; min-width:0; }
+.guided-fit .cal-reference { border:0; padding:0; margin:0 0 13px; min-width:0; }
+.guided-fit .cal-reference legend,.guided-fit .fit-control-label { padding:0; margin:0 0 5px; font-size:.84rem; font-weight:670; color:#2b4a3c; }
+.guided-fit .cal-reference label { display:inline-flex; position:relative; min-height:37px; margin:0 4px 0 0; }
+.guided-fit .cal-reference input { position:absolute; width:1px; height:1px; opacity:0; margin:0; }
+.guided-fit .cal-reference label span { display:flex; align-items:center; padding:0 11px; border-radius:8px; background:#eff4ee; color:#345648; font-size:.86rem; cursor:pointer; }
+.guided-fit .cal-reference input:checked + span { background:#245441;color:#fff; }
+.guided-fit .cal-reference input:focus-visible + span { outline:3px solid #30664f; outline-offset:3px; }
+.fit-adjust { display:flex; align-items:center; gap:9px; }
+.fit-adjust .btn { min-width:44px; min-height:44px; font-size:1.2rem; padding:0 9px; }
+.fit-adjust input[type=range] { flex:1; min-width:0; width:100%; min-height:44px; cursor:ew-resize; accent-color:#245441; margin:0; }
+.guided-fit .cal-note:empty { display:none; }
+.guided-fit .fit-next { width:100%; margin-top:13px; justify-content:center; gap:9px; }
+.guided-fit .fit-caution { margin:9px 0 0; }
+.guided-fit .screen-reading { color:#245441; padding-top:6px; }
+@media(max-width:675px) {
+  .guided-fit { width:100%; height:100%; max-height:100%; border:0; border-radius:0; box-shadow:none; }
+  .guided-fit .cal-panel { padding:15px 15px max(15px,env(safe-area-inset-bottom)); }
+  .guided-fit .fit-help { margin:8px 0 12px; font-size:.91rem; }
+  .fit-workspace { grid-template-columns:1fr; gap:9px; }
+  .guided-fit .fit-controls-panel { padding:11px 13px; border-radius:12px; }
+  .guided-fit .cal-reference { margin:0 0 8px; }
+  .guided-fit .cal-area { padding-top:14px; }
+  .guided-fit .locked-ring-stage { min-height:max(218px,var(--ring-maximum-px,0px)); }
+}
+@media(min-width:530px) and (max-height:480px) {
+  .fit-workspace { grid-template-columns:minmax(235px,1fr) minmax(185px,1fr); gap:9px; }
+  .guided-fit .cal-panel { padding:9px 14px; }
+  .guided-fit .fit-help { margin-block:5px 8px; }
+  .guided-fit .locked-ring-stage { min-height:max(165px,var(--ring-maximum-px,0px)); }
+}
+
+/* A 5 cm guide shares the same anchored alignment marks as the card. */
+.ruler-place-label { display:none; }
+.guided-fit .fit-ruler { border-style:solid; border-radius:4px; background:repeating-linear-gradient(90deg,#54836b 0 1px,transparent 1px 10%) top left/100% 12px no-repeat,#f8fbf7; }
+.fit-ruler .ruler-place-label { display:flex; justify-content:space-between; width:100%; align-self:end; padding:0 6px 6px; font-size:.75rem; font-weight:650; }
+.fit-ruler :is(.cal-card-chip,.cal-card-stripe,.cal-card-cue,.card-place-label) { display:none; }
+#cal-dialog .cal-area:has(.fit-ruler) { justify-content:center; }
+.guided-fit .fit-adjust .btn { border-color:#cbd9cd; color:#244e3d; }
+@media(max-width:675px) and (max-height:670px) {
+  .guided-fit .cal-panel { padding-top:8px; }
+  .guided-fit .fit-help { margin-block:4px 7px; }
+  .guided-fit .cal-area { padding-block:8px 5px; min-height:168px; }
+  .guided-fit .fit-controls-panel { padding:7px 9px; }
+  .guided-fit .cal-reference { margin-bottom:3px; }
+  .guided-fit .fit-next { margin-top:5px; }
+}

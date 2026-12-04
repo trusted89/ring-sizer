@@ -18,7 +18,7 @@ class Element extends EventTarget {
   showModal() { this.open = true; }
   close() { this.open = false; this.dispatchEvent(new Event('close')); }
 }
-const ids = ['screen', 'cal-dialog', 'ring-dialog', 'ring-stage', 'ring-space-note', 'ring-open', 'ring-exit', 'screen-last-reading', 'result', 'live', 'cal-stage', 'cal-line', 'cal-card-shape', 'cal-open', 'cal-cancel', 'cal-guide-note',
+const ids = ['screen', 'cal-dialog', 'ring-dialog', 'ring-stage', 'ring-space-note', 'ring-open', 'ring-exit', 'screen-last-reading', 'result', 'live', 'cal-stage', 'cal-width', 'cal-line', 'cal-card-shape', 'cal-open', 'cal-cancel', 'cal-guide-note', 'cal-help',
   'screen-diameter', 'ring-fit-title', 'screen-circle', 'screen-fit', 'cal-confirm', 'ring-confirm', 'cal-status', 'screen-reading'];
 const storage = new Map();
 const tabStorage = new Map();
