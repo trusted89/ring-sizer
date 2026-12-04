@@ -144,6 +144,28 @@ try {
   assert.equal(await finger.locator('#finger').isVisible(), true, 'Back restores the preceding method');
   assert.deepEqual(engineRequests, [], 'manual paths must not load the photo engine');
   assert.ok(await finger.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+  await finger.getByRole('link', {name:'Size reference',exact:true}).click();
+  await finger.getByText('Convert a measurement', {exact:true}).click();
+  const ref = finger.locator('#reference-form');
+  const known = ref.getByLabel('Measurement (mm)', {exact:true});
+  await known.fill('17.5');
+  await ref.getByRole('button', {name:'Convert size',exact:true}).click();
+  assert.match(await finger.locator('#reference-result').textContent(), /ISO 55 · US\/Canada ≈ 7/);
+  assert.match(await finger.locator('#reference-result').textContent(), /Entered inside diameter: 17.5 mm/);
+  await ref.getByLabel('Measurement type').selectOption('circumference');
+  assert.equal(await known.inputValue(), '');
+  assert.equal(await finger.locator('#reference-result').isVisible(), false);
+  await known.fill('55');
+  await known.press('Enter');
+  assert.match(await finger.locator('#reference-result').textContent(), /Entered inside circumference: 55 mm/);
+  await known.fill('99');
+  await known.press('Enter');
+  assert.match(await finger.locator('#reference-feedback').textContent(), /Outside the ISO 41–76 chart/);
+  assert.equal(await finger.locator('#reference-result').isVisible(), false);
+  await finger.getByText('Open the size chart and conversion notes', {exact:true}).click();
+  assert.equal(await finger.locator('#sizeTable tbody tr').count(), 36);
+  assert.ok(await finger.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+  assert.deepEqual(engineRequests, [], 'size reference must not load photo tools');
 
   const photo = await browser.newPage({ viewport: { width: 390, height: 844 } });
   await photo.goto(url);

@@ -7,13 +7,13 @@
   <meta name="description" content="Find an estimated ring size using a ring you own, a paper strip and ruler, or a photo with a printable marker. Everything runs on your device.">
   <meta name="theme-color" content="#f7f7f2">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%231d5c4d' stroke-width='5'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css?v=fit-studio-v1">
+  <link rel="stylesheet" href="styles.css?v=fit-studio-v2">
 </head>
 <body>
   <header class="masthead">
     <div class="wrap masthead-inner">
       <a class="wordmark" href="./"><span class="ring-mark" aria-hidden="true"></span>Ring Sizer</a>
-      <a href="#size-guide">Sizing guide</a>
+      <nav class="masthead-tools" aria-label="References"><a href="#reference-tools">Size reference</a><a href="#size-guide">Sizing guide</a></nav>
     </div>
   </header>
 
@@ -25,7 +25,7 @@
         <p class="lede">Use a ring that fits or measure your finger. Everything stays on this device.
           <button type="button" class="demo-link" data-sample-entry data-sample="samples/synthetic-02-ring-h3-tilt4.jpg">Try a sample photo</button></p>
       </div>
-      <svg class="hero-ring" viewBox="0 0 240 165" role="img" aria-label="Ring with an arrow measuring across the inside edge" focusable="false">
+      <svg class="hero-ring" viewBox="14 5 212 155" role="img" aria-label="Ring with an arrow measuring across the inside edge" focusable="false">
         <path d="M20 82.5h200M120 12v141" stroke="currentColor" opacity=".17" stroke-dasharray="2 5"/>
         <circle cx="120" cy="82.5" r="65" fill="currentColor" opacity=".09"/>
         <circle cx="120" cy="82.5" r="64" fill="none" stroke="currentColor" stroke-width="1.2"/>
@@ -42,10 +42,12 @@
     <noscript><p role="status">Turn on JavaScript to use the sizing tools. The measuring instructions still work offline.</p></noscript>
     <div class="workbench">
     <section id="start" class="card start" aria-labelledby="photo-title" hidden>
+      <div class="illustrated-intro">
       <div class="method-heading">
         <p class="eyebrow">PHOTO METHOD</p>
         <h2 id="photo-title" tabindex="-1">Measure from a photo</h2>
         <p>Print a scale marker and photograph it beside a plain round ring. We’ll show the edge we measured or explain why the photo needs a retake.</p>
+      </div><svg viewBox="0 0 190 105" role="img" aria-label="A flat ring and printed marker photographed straight from above"><rect class="wash" x="26" y="20" width="138" height="65" rx="6"/><path class="ink" d="M17 33V14h19m118 0h19v19m0 39v19h-19m-118 0H17V72"/><path class="ink" d="M42 34h40v38H42zM50 42h24v22H50zM58 49h8v8h-8z"/><circle class="paper" cx="120" cy="53" r="19"/><circle class="ink" cx="120" cy="53" r="14"/></svg>
       </div>
       <div class="photo-quick-sample">
         <div>
@@ -133,9 +135,9 @@
         <h2 id="screen-title">Match an existing ring</h2>
         <p>You’ll need a ring that fits and a standard bank-size card.</p>
       </div>
-      <ol class="method-steps">
-        <li><strong>Match the card.</strong> Line it up with the guide.</li>
-        <li><strong>Match the inner edge.</strong> Resize the circle to fit just inside the ring.</li>
+      <ol class="illustrated-steps">
+        <li><svg viewBox="0 0 160 90" role="img" aria-label="Physical card lined up exactly with two calibration marks"><path class="guide" d="M24 18v54m112-54v54M25 16h110"/><rect class="wash" x="24" y="24" width="112" height="53" rx="8"/><path class="ink" d="M24 19v-6m112 6v-6m-110 3h108"/><rect class="ink" x="37" y="34" width="17" height="12" rx="2"/><path class="ink" d="M90 63h31"/></svg><div><strong>1. Match the card</strong><span>Line up both straight edges with the guide.</span></div></li>
+        <li><svg viewBox="0 0 160 90" role="img" aria-label="An adjustable circle sitting against the inside edge of a ring"><path class="guide" d="M20 45h120M80 9v72"/><circle class="wash" cx="80" cy="45" r="32"/><circle class="paper" cx="80" cy="45" r="23"/><path class="ink" d="M57 45h46m-46 0 6-4m-6 4 6 4m40-4-6-4m6 4-6 4"/><circle class="ink dashed" cx="80" cy="45" r="22.5"/></svg><div><strong>2. Match the inner edge</strong><span>Fit the circle inside the opening, not around the metal.</span></div></li>
       </ol>
       <button id="cal-open" class="btn primary" type="button">Calibrate with a card</button>
       <p id="cal-status" class="fine" role="status"></p>
@@ -152,10 +154,12 @@
     </section>
 
     <section class="card finger" id="finger" aria-labelledby="finger-title" hidden>
+      <div class="illustrated-intro">
       <div class="method-heading">
         <p class="eyebrow">PAPER &amp; RULER METHOD</p>
         <h2 id="finger-title">Measure your finger</h2>
         <p>Use a narrow strip of paper, a pen and a ruler marked in millimetres. This gives a rough estimate, not an exact fit.</p>
+      </div><svg viewBox="0 0 190 105" role="img" aria-label="Paper strip marked at its overlap, then flattened against a ruler"><path class="wash" d="M34 39c0-18 25-23 36-12 10 11 2 29-13 35l-7-10c13-4 18-14 10-20-7-5-15 1-15 8z"/><path class="ink" d="M48 50l8 9m36-17h48m-7-5 7 5-7 5"/><path class="wash" d="M29 76h132v16H29z"/><path class="ink" d="M39 76v8m16-8v5m16-5v8m16-8v5m16-5v8m16-8v5m16-5v8m16-8v5"/><path class="ink" d="M45 65h93m-93-5v10m93-10v10"/></svg>
       </div>
       <ol class="method-steps">
         <li>Wrap the strip around the base of the finger. Keep it snug, not tight.</li>
@@ -175,6 +179,34 @@
     <section id="result" class="card result" hidden aria-live="polite" tabindex="-1"></section>
 
     </div>
+    <section class="card reference pro-reference" id="reference-tools" aria-labelledby="reference-title">
+      <p class="eyebrow">QUICK REFERENCE</p>
+      <h2 id="reference-title">Already have a reading?</h2>
+      <p>Convert a measurement from calipers, a ring gauge or a sizing strip. No photo or screen calibration needed.</p>
+      <details id="reference-converter">
+        <summary>Convert a measurement</summary>
+        <form id="reference-form" novalidate>
+          <label class="reference-unit" for="reference-kind">Measurement type
+            <select id="reference-kind"><option value="diameter">Inside diameter</option><option value="circumference">Inside circumference</option></select>
+          </label>
+          <label for="reference-mm">Measurement (mm)</label>
+          <div class="finger-controls">
+            <span class="mm-field"><input id="reference-mm" type="number" inputmode="decimal" required step="any" placeholder="e.g. 17.5" aria-describedby="reference-feedback"><span aria-hidden="true">mm</span></span>
+            <button type="submit" class="btn primary">Convert size</button>
+          </div>
+          <p id="reference-feedback" class="fine" role="status"></p>
+        </form>
+        <section class="finger-result" id="reference-result" aria-label="Converted ring size" aria-live="polite" hidden></section>
+      </details>
+      <details>
+        <summary>Open the size chart and conversion notes</summary>
+        <p><strong>Table:</strong> ISO 8653:2016, <em>Jewellery — Ring-sizes — Definition, measurement and designation</em>. The ISO ring size is the inner circumference in millimetres.</p>
+        <p><strong>Rounding rule:</strong> size = π × inner diameter, rounded to the nearest whole millimetre (exact halves round up). When the uncertainty spans more than one size, the range is shown.</p>
+        <p><strong>US/Canada equivalent</strong> (secondary): inner diameter = 11.63&nbsp;mm + 0.8128&nbsp;mm × size, rounded to the nearest half size. Source: published North American scale as given in <a href="https://en.wikipedia.org/wiki/Ring_size" rel="noopener">Wikipedia, "Ring size"</a>.</p>
+        <p class="fine">ISO source: <a href="https://www.iso.org/standard/62783.html" rel="noopener">iso.org/standard/62783.html</a>. Table covers ISO 41–76; outside it only the diameter is reported.</p>
+        <div class="table-scroll"><table id="sizeTable"><thead><tr><th>ISO size</th><th>Inner Ø (mm)</th><th>Ø range rounded to this size</th><th>US ≈</th></tr></thead><tbody></tbody></table></div>
+      </details>
+    </section>
     <section class="card reference" id="size-guide" aria-labelledby="s5">
       <h2 id="s5">Before you order</h2>
       <p>Measure twice and compare the estimate with the seller’s chart. Wide bands and larger knuckles can change the fit.</p>
@@ -204,14 +236,6 @@
         <p>The result is only as good as the print. The page cannot see whether the sheet was resized by the printer: a sheet printed 1% too large makes every ring read 1% too small. The model allows 0.5% for this, which is what a ruler check of the 100&nbsp;mm line can confirm.</p>
         <p>The ring's height matters most: the upper rim sits closer to the lens than the paper, so it looks slightly larger and can hide part of the opening. The model assumes a 4&nbsp;mm tall band and never reports better than ±0.2&nbsp;mm. Wide bands (over about 5&nbsp;mm) photographed from close up can read high by more than the stated value.</p>
         <p>Accuracy has only been checked on the test set listed in the repository. Treat the result as an estimate, not a jeweller's measurement.</p>
-      </details>
-      <details>
-        <summary>Sizing table, source and rounding rule</summary>
-        <p><strong>Table:</strong> ISO 8653:2016, <em>Jewellery — Ring-sizes — Definition, measurement and designation</em>. The ISO ring size is the inner circumference in millimetres.</p>
-        <p><strong>Rounding rule:</strong> size = π × inner diameter, rounded to the nearest whole millimetre (exact halves round up). When the uncertainty spans more than one size, the range is shown.</p>
-        <p><strong>US/Canada equivalent</strong> (secondary): inner diameter = 11.63&nbsp;mm + 0.8128&nbsp;mm × size, rounded to the nearest half size. Source: published North American scale as given in <a href="https://en.wikipedia.org/wiki/Ring_size" rel="noopener">Wikipedia, "Ring size"</a>.</p>
-        <p class="fine">ISO source: <a href="https://www.iso.org/standard/62783.html" rel="noopener">iso.org/standard/62783.html</a>. Table covers ISO 41–76; outside it only the diameter is reported.</p>
-        <div class="table-scroll"><table id="sizeTable"><thead><tr><th>ISO size</th><th>Inner Ø (mm)</th><th>Ø range rounded to this size</th><th>US ≈</th></tr></thead><tbody></tbody></table></div>
       </details>
       <details>
         <summary>Time and cost per image</summary>
@@ -306,8 +330,8 @@
     <p>Ring Sizer <span>·</span> Measurements stay on your device.</p><p>Photo processing uses <a href="https://opencv.org/" rel="noopener">OpenCV.js</a> (Apache-2.0).</p>
   </footer>
 
-  <script type="module" src="app.js?v=fit-studio-v1"></script>
-  <script type="module" src="methods.js?v=fit-studio-v1"></script>
+  <script type="module" src="app.js?v=fit-studio-v2"></script>
+  <script type="module" src="methods.js?v=fit-studio-v2"></script>
   <script type="module" src="screen-sizing.js?v=fit-pad-v1"></script>
 </body>
 </html>
