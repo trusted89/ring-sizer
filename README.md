@@ -88,7 +88,7 @@ The coefficients were set from synthetic sweeps, not from a calibration study. S
 
 ### Sizing table
 
-- **Table:** ISO 8653:2016, *Jewellery — Ring-sizes — Definition, measurement and designation*. Ring size = inner circumference in millimetres. <https://www.iso.org/standard/62783.html>
+- **Table:** ISO 8653:2016, *Jewellery — Ring-sizes — Definition, measurement and designation*. Ring size = inner circumference in millimetres. <https://www.iso.org/standard/65408.html>
 - **Rounding rule:** size = π × inner diameter, rounded to the nearest whole millimetre, halves up (the standard designates the circumference "rounded to the nearest millimetre"). If the uncertainty spans several sizes, the range is shown.
 - **US/Canada (secondary):** diameter = 11.63 mm + 0.8128 mm × size, nearest half size. Source: <https://en.wikipedia.org/wiki/Ring_size>.
 - Covered range: ISO 41–76. Outside it only the diameter is shown. Code: `public/sizing.js`.

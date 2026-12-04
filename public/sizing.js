@@ -1,6 +1,6 @@
 // Sizing table: ISO 8653:2016 "Jewellery - Ring-sizes - Definition, measurement and designation".
 // The ISO ring size is the inner circumference of the ring in millimetres, rounded to the
-// nearest millimetre. Source: ISO 8653:2016, clause on designation (https://www.iso.org/standard/62783.html).
+// nearest millimetre. Source: ISO 8653:2016, clause on designation (https://www.iso.org/standard/65408.html).
 // US/Canada equivalents use the published linear relation
 //   inner diameter (mm) = 11.63 + 0.8128 x size   (0.458 in at size 0, 0.032 in per full size)
 // Source: "Ring size", Wikipedia (https://en.wikipedia.org/wiki/Ring_size), North America section.
@@ -22,12 +22,23 @@ function fmtUs(s) {
 }
 
 export function sizeFor(dMm, uMm = 0) {
-  const iso = Math.round(isoSizeExact(dMm));
-  const lo = Math.round(isoSizeExact(dMm - uMm)), hi = Math.round(isoSizeExact(dMm + uMm));
+  return sizeFromDimensions(dMm, isoSizeExact(dMm), uMm);
+}
+
+// Do not divide by pi and multiply back before rounding a circumference.
+// That round trip can move an exact half below the rounding threshold.
+export function sizeForCircumference(cMm) {
+  return sizeFromDimensions(cMm / Math.PI, cMm);
+}
+
+function sizeFromDimensions(dMm, circumferenceMm, uMm = 0) {
+  const iso = Math.round(circumferenceMm);
+  const lo = uMm ? Math.round(isoSizeExact(dMm - uMm)) : iso;
+  const hi = uMm ? Math.round(isoSizeExact(dMm + uMm)) : iso;
   const inRange = iso >= TABLE.isoMin && iso <= TABLE.isoMax;
   return {
     inRange,
-    iso: { size: iso, label: String(iso), low: lo, high: hi, exact: isoSizeExact(dMm) },
+    iso: { size: iso, label: String(iso), low: lo, high: hi, exact: circumferenceMm },
     us: { label: fmtUs(usSizeExact(dMm)), low: fmtUs(usSizeExact(dMm - uMm)), high: fmtUs(usSizeExact(dMm + uMm)) },
   };
 }
