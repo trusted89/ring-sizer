@@ -1,4 +1,4 @@
-// Interface for the ring measurement prototype. All measurement logic lives in measure.js.
+// Interface for photo and camera measurement. All measurement logic lives in measure.js.
 import { measure, assessFrame, CONFIG } from './measure.js?v=two-modes-v1';
 import { CARD_HELP, CARD_TRACK_MAX_AGE_MS, canCaptureCard, enableContinuousFocus, measureCardRing, trackCardFrame } from './card-camera.js?v=endpoint-camera-v6';
 import { sizeFor, tableRows, TABLE } from './sizing.js';
@@ -10,26 +10,44 @@ const fmt = (v, d = 1) => v.toFixed(d);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 // ---------- engine ----------
-const engineT0 = performance.now();
-const cvReady = new Promise((resolve, reject) => {
-  const s = document.createElement('script');
-  s.src = 'vendor/opencv.js';
-  s.async = true;
-  s.onload = async () => {
-    try {
-      let cv = window.cv;
-      if (cv && typeof cv.then === 'function') cv = await cv;
-      if (!cv.Mat) await new Promise((r) => { cv.onRuntimeInitialized = r; });
-      resolve(cv);
-    } catch (e) { reject(e); }
-  };
-  s.onerror = () => reject(new Error('Could not load the measurement engine.'));
-  document.head.appendChild(s);
-});
-cvReady.then(
-  () => { engineMsg.textContent = `Measurement engine ready (loaded in ${fmt((performance.now() - engineT0) / 1000)} s, one-off).`; },
-  (e) => { engineMsg.textContent = `${e.message} Check your connection and reload the page.`; engineMsg.classList.add('fail'); },
-);
+let engineRequest;
+function loadEngine() {
+  if (engineRequest) return engineRequest;
+  engineMsg.textContent = 'Loading the photo tools…';
+  let script;
+  engineRequest = new Promise((resolve, reject) => {
+    script = document.createElement('script');
+    script.src = 'vendor/opencv.js';
+    script.async = true;
+    const timer = setTimeout(() => reject(new Error('The photo tools took too long to load. Try again.')), 30000);
+    script.onload = async () => {
+      try {
+        let cv = window.cv;
+        if (cv && typeof cv.then === 'function') cv = await cv;
+        if (!cv) throw new Error('The photo tools couldn’t start. Try again.');
+        if (!cv.Mat) await new Promise((done) => { cv.onRuntimeInitialized = done; });
+        clearTimeout(timer);
+        resolve(cv);
+      } catch (error) { clearTimeout(timer); reject(error); }
+    };
+    script.onerror = () => {
+      clearTimeout(timer);
+      reject(new Error('The photo tools couldn’t load. Check your connection and try again.'));
+    };
+    document.head.appendChild(script);
+  }).then((cv) => {
+    engineMsg.textContent = 'Your photo stays on this device.';
+    engineMsg.classList.remove('fail');
+    return cv;
+  }, (error) => {
+    script?.remove();
+    engineRequest = undefined;
+    engineMsg.textContent = error.message;
+    engineMsg.classList.add('fail');
+    throw error;
+  });
+  return engineRequest;
+}
 
 // ---------- paper size ----------
 // Put the sheet for the visitor's likely paper size first. Both stay available.
@@ -91,6 +109,7 @@ function printScaleError() {
 
 fileInput.addEventListener('change', () => { const f = fileInput.files[0]; if (f) handleBlob(f, f.name); fileInput.value = ''; });
 document.querySelectorAll('[data-sample]').forEach((b) => b.addEventListener('click', async () => {
+  if (b.hasAttribute('data-sample-entry')) document.dispatchEvent(new Event('ring-open-photo'));
   const job = beginPhoto();
   showBusy('Fetching sample photo…');
   try {
@@ -139,7 +158,7 @@ async function handleBlob(blob, name, isSample = false, fromLive = null, job = b
 }
 
 async function run(select, job, measurement) {
-  const cv = await cvReady;
+  const cv = await loadEngine();
   await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0))); // let the spinner paint
   if (job !== photoEpoch || measurement !== current) return;
   const t0 = performance.now();
@@ -219,7 +238,7 @@ function liveAdvice(a, previewScale) {
 async function liveTick(session) {
   if (session !== cameraEpoch || !liveStream || liveTaking) return;
   try {
-    const cv = await cvReady;
+    const cv = await loadEngine();
     if (session !== cameraEpoch || !liveStream || liveTaking) return;
     const vw = liveVideo.videoWidth, vh = liveVideo.videoHeight;
     if (vw && vh) {
@@ -387,23 +406,32 @@ if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
 // The result takes the place of the instructions, so it is visible without scrolling.
 // One tap from any result to the next photo: upload, live check, or back to the start screen.
 const HAS_CAMERA = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
-const BAR = `<div class="res-bar"><label class="btn primary" for="file">Upload photo</label>${HAS_CAMERA ? '<button class="btn ghost" type="button" data-live>Live check (printed marker)</button>' : '' }<button class="btn ghost" type="button" data-back>Start over</button></div>`;
+const BAR = `<div class="res-bar"><button class="btn primary" type="button" data-pick>Choose another photo</button>${HAS_CAMERA ? '<button class="btn ghost" type="button" data-live>Live check (printed marker)</button>' : '' }<button class="btn ghost" type="button" data-back>Back to photo setup</button></div>`;
 function showResult(html) {
   out.innerHTML = html;
   out.hidden = false;
   document.body.classList.add('has-result');
-  window.scrollTo(0, 0);
+  out.focus({preventScroll:true});
+  out.scrollIntoView({block:'start'});
 }
 function showStart() {
   beginPhoto();
   document.body.classList.remove('has-result');
   out.hidden = true;
   out.innerHTML = '';
-  window.scrollTo(0, 0);
+  $('#photo-title').focus({preventScroll:true});
+  $('#start').scrollIntoView({block:'start'});
 }
+document.addEventListener('ring-method-switch', () => {
+  beginPhoto();
+  document.body.classList.remove('has-result');
+  out.hidden = true;
+  out.replaceChildren();
+});
 out.addEventListener('click', (ev) => {
   if (ev.target.closest('[data-back]')) showStart();
   else if (ev.target.closest('[data-live]')) startLive();
+  else if (ev.target.closest('[data-pick]')) fileInput.click();
 });
 function showBusy(msg) {
   showResult(`<div class="busy"><div class="spin"></div><p style="margin:0">${esc(msg)}</p><button class="btn ghost small" type="button" data-back>Cancel</button></div>`);
@@ -555,16 +583,16 @@ function render(res) {
   if (res.status === 'ok') {
     const u = res.uncertaintyMm;
     const sz = sizeFor(res.diameterMm, res.uncertaintyMm);
-    const isoRange = sz.iso.low === sz.iso.high ? 'uncertainty stays within this size' : `likely range ${sz.iso.low === sz.iso.high ? sz.iso.low : `${sz.iso.low}–${sz.iso.high}`}`;
-    const usRange = sz.us.low === sz.us.high ? 'uncertainty stays within this size' : `likely range ${sz.us.low === sz.us.high ? sz.us.low : `${sz.us.low}–${sz.us.high}`}`;
-    html += `<div class="verdict ok"><div class="ico">✓</div><div><h3>Inner diameter</h3>
+    const isoRange = sz.iso.low === sz.iso.high ? 'uncertainty stays within this size' : `estimated range ${sz.iso.low === sz.iso.high ? sz.iso.low : `${sz.iso.low}–${sz.iso.high}`}`;
+    const usRange = sz.us.low === sz.us.high ? 'uncertainty stays within this size' : `estimated range ${sz.us.low === sz.us.high ? sz.us.low : `${sz.us.low}–${sz.us.high}`}`;
+    html += `<div class="verdict ok"><div class="ico">✓</div><div><h3>Estimated inner diameter</h3>
       <p class="big">${fmt(res.diameterMm, 2)} mm <small>± ${fmt(u, 2)} mm</small></p>
       <p class="fine${res.printScale !== 1 ? ' adjusted' : ''}">${res.printScale !== 1 ? `Adjusted for your sheet: check line ${fmt(res.printScale * 100)} mm instead of 100.` : 'Estimated uncertainty. Assumes the check line on the sheet measured 100 mm.'}</p></div></div>`;
     html += sz.inRange
       ? `<div class="sizes"><div class="size"><div class="k">ISO 8653 size</div><div class="v">${sz.iso.label}</div><div class="r">${isoRange}</div></div>
          <div class="size"><div class="k">US / Canada ≈</div><div class="v">${sz.us.label}</div><div class="r">${usRange}</div></div></div>`
       : `<p class="notes" style="padding-left:12px">This diameter is outside the sizing table (${TABLE.name}, sizes ${TABLE.isoMin}–${TABLE.isoMax}), so no ring size is given.</p>`;
-    html += viewsHtml(res);
+    html += '<p class="result-advice">Measure again and check the seller’s sizing chart before ordering.</p>' + viewsHtml(res);
     if (res.warnings.length) html += `<ul class="notes">${res.warnings.map((w) => `<li>${esc(w)}</li>`).join('')}</ul>`;
     const row = document.querySelector(`#sizeTable tr[data-iso="${sz.iso.size}"]`);
     if (row && sz.inRange) row.classList.add('hit');
@@ -576,7 +604,7 @@ function render(res) {
     const r = res.reasons[0];
     html += `<div class="verdict retake"><div class="ico">↻</div><div><h3>Retake needed: ${esc(r.title)}</h3><p>${esc(r.fix)}</p></div></div>`;
     html += `<p class="fine">No diameter is shown because the photo does not meet the conditions needed for a trustworthy measurement.</p>`;
-    if (current.fromLive && r.code === 'LOW_RES') html += `<p class="notes" style="padding-left:12px">The live camera on this phone gives a small picture (${current.canvas.width} × ${current.canvas.height} px). Keep the phone where it was and use "Upload photo" to take the photo with the phone's own camera.</p>`;
+    if (current.fromLive && r.code === 'LOW_RES') html += `<p class="notes" style="padding-left:12px">The live camera on this phone gives a small picture (${current.canvas.width} × ${current.canvas.height} px). Keep the phone where it was and use "Choose another photo" to take the photo with the phone's own camera.</p>`;
     if (res.overlay.marker || res.overlay.candidates) html += viewsHtml(res);
   }
   html += checksHtml(res) + meterHtml();

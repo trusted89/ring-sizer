@@ -28,9 +28,8 @@ try {
   // Test screen mode even with the photo engine unavailable.
   await phone.route('**/vendor/opencv.js', route => route.abort());
   await phone.goto(url);
-  assert.equal(await phone.locator('#start').isVisible(), true);
-  assert.equal(await phone.locator('#screen').isVisible(), false);
-  await phone.getByRole('link', { name: /No-printer measurement/ }).click();
+  assert.equal(await phone.locator('#start').isVisible(), false);
+  assert.equal(await phone.locator('#screen').isVisible(), true);
   assert.equal(await phone.locator('#start').isVisible(), false);
   assert.equal(await phone.locator('#screen-fit').isVisible(), false);
   await phone.getByRole('button', { name: 'Calibrate with a card' }).click();
@@ -46,10 +45,11 @@ try {
   assert.equal(nudged.x, line.x);
   assert.equal(nudged.width, 205);
   await phone.locator('#cal-stage').hover();
+  const afterAutoScroll = await phone.locator('#cal-line').boundingBox();
   await phone.mouse.wheel(0, 200);
-  assert.deepEqual(await phone.locator('#cal-line').boundingBox(), nudged);
+  assert.deepEqual(await phone.locator('#cal-line').boundingBox(), afterAutoScroll);
   await phone.getByRole('button', { name: 'Both card edges line up' }).click();
-  assert.equal(await phone.locator('#screen-fit').isVisible(), true);
+  await phone.locator('#screen-fit').waitFor({state:'visible'});
   await phone.waitForFunction(() => document.activeElement?.id === 'ring-fit-title' && document.querySelector('#ring-dialog').open);
   assert.ok(await phone.locator('html').evaluate(el => el.classList.contains('calibration-open')));
   assert.ok(await phone.locator('#ring-fit-title').evaluate(el => el.getBoundingClientRect().top >= 0 && el.getBoundingClientRect().bottom <= innerHeight));
@@ -92,9 +92,12 @@ try {
   assert.equal(await phone.locator('#ring-dialog').isVisible(), false);
   await phone.getByRole('button', { name: 'Measure ring', exact: true }).click();
   await phone.getByRole('button', { name: 'Exit fitting' }).click();
+  const readScreen = () => phone.evaluate(() => [screen.width, screen.height, visualViewport.scale, devicePixelRatio, screen.orientation.angle].join(':'));
+  const beforeResize = await readScreen();
   await phone.setViewportSize({ width: 820, height: 390 });
-  assert.equal(await phone.locator('#screen-fit').isVisible(), true);
-  await phone.getByRole('button', { name: 'Recalibrate with a card' }).click();
+  const unchangedScreen = beforeResize === await readScreen();
+  await phone.locator('#screen-fit').waitFor({state:unchangedScreen ? 'visible' : 'hidden'});
+  await phone.getByRole('button', { name: unchangedScreen ? 'Recalibrate with a card' : 'Calibrate with a card', exact:true }).click();
   await phone.keyboard.press('Escape');
   await phone.locator('#cal-dialog').waitFor({ state: 'hidden' });
   const landscape = await browser.newPage({ viewport: { width: 568, height: 300 } });
@@ -103,7 +106,7 @@ try {
   await landscape.getByRole('radio', { name: 'Upright card (short edge)' }).check();
   await landscape.getByRole('button', { name: 'Make the guide shorter (large step)' }).click();
   await landscape.getByRole('button', { name: 'Both card edges line up' }).click();
-  assert.equal(await landscape.locator('#screen-fit').isVisible(), true);
+  await landscape.locator('#screen-fit').waitFor({state:'visible'});
   await landscape.locator('#ring-dialog').waitFor({ state: 'visible' });
   await landscape.getByRole('button', { name: 'Make ring circle larger' }).click();
   await landscape.getByRole('button', { name: 'Exit fitting' }).click();
@@ -118,23 +121,63 @@ try {
   assert.equal(await desktop.locator('.cal-card-cue').evaluate(el => getComputedStyle(el).animationName), 'none');
   assert.deepEqual(runtimeErrors, []);
 
+  const finger = await browser.newPage({ viewport: { width: 320, height: 700 } });
+  const engineRequests = [];
+  finger.on('request', request => { if (request.url().includes('opencv.js')) engineRequests.push(request.url()); });
+  await finger.goto(url + '/#finger');
+  await finger.getByRole('button', { name: 'Estimate my size' }).click();
+  assert.equal(await finger.locator('#circumference').getAttribute('aria-invalid'), 'true');
+  await finger.locator('#circumference').fill('80');
+  await finger.locator('#circumference').press('Enter');
+  assert.match(await finger.locator('#finger-feedback').textContent(), /41–76 mm/);
+  await finger.locator('#circumference').fill('55');
+  await finger.locator('#circumference').press('Enter');
+  assert.match(await finger.locator('#finger-result').textContent(), /ISO 55 · US\/Canada ≈ 7/);
+  await finger.locator('#circumference').fill('56');
+  assert.equal(await finger.locator('#finger-result').isVisible(), false);
+  await finger.getByRole('link', { name: 'Sizing guide' }).click();
+  assert.equal(await finger.locator('#finger').isVisible(), true, 'guide leaves method selection intact');
+  await finger.getByRole('link', { name: /I have a ring/ }).click();
+  assert.equal(await finger.locator('#finger').isVisible(), false);
+  assert.equal(await finger.locator('#screen').isVisible(), true);
+  await finger.goBack();
+  assert.equal(await finger.locator('#finger').isVisible(), true, 'Back restores the preceding method');
+  assert.deepEqual(engineRequests, [], 'manual paths must not load the photo engine');
+  assert.ok(await finger.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+
   const photo = await browser.newPage({ viewport: { width: 390, height: 844 } });
   await photo.goto(url);
-  assert.ok(await photo.locator('#start').evaluate((section) => Boolean(section.compareDocumentPosition(document.querySelector('#screen')) & Node.DOCUMENT_POSITION_FOLLOWING)));
-  await photo.getByRole('link', { name: /No-printer measurement/ }).click();
-  assert.equal(new URL(photo.url()).hash, '#screen');
-  await photo.getByRole('link', { name: /Photo measurement/ }).click();
+  assert.equal(await photo.locator('#screen').isVisible(), true);
+  await photo.getByRole('link', { name: /Use a photo/ }).click();
   assert.equal(new URL(photo.url()).hash, '#start');
   await photo.getByRole('link', { name: 'More samples' }).click();
   assert.equal(new URL(photo.url()).hash, '#samples');
-  await photo.getByRole('button', { name: 'Try a sample photo' }).click();
+  await photo.locator('#start').getByRole('button', { name: 'Try a sample photo' }).click();
   await photo.waitForFunction(() => window.__lastResult?.status === 'ok', null, { timeout: 30000 });
   assert.ok(Math.abs(await photo.evaluate(() => window.__lastResult.diameterMm) - 18.80) < .15);
   assert.equal(await photo.locator('#screen').isVisible(), false);
-  await photo.getByRole('button', { name: 'Start over' }).click();
+  await photo.getByRole('button', { name: 'Back to photo setup' }).click();
   assert.equal(await photo.locator('#start').isVisible(), true);
   assert.equal(await photo.locator('#screen').isVisible(), false);
-  console.log('PASS: calibration geometry, match/size, nudge, viewport reset, recalibration and no-print sample photo.');
+  for (const [name, status] of [
+    ['Two rings (ambiguous)', 'choose'],
+    ['Steep angle (unsupported)', 'retake'],
+    ['Out of focus (unsupported)', 'retake'],
+  ]) {
+    await photo.getByRole('button', {name,exact:true}).click();
+    await photo.waitForFunction((s) => window.__lastResult?.status === s, status, {timeout:15000});
+    if (status === 'retake') assert.equal(await photo.locator('#result .sizes').count(), 0);
+    await photo.getByRole('button', {name:'Back to photo setup'}).click();
+  }
+  const demo = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  await demo.goto(url);
+  await demo.getByRole('button', {name:'Try a sample photo',exact:true}).click();
+  assert.equal(new URL(demo.url()).hash, '#start');
+  await demo.waitForFunction(() => window.__lastResult?.status === 'ok', null, {timeout:15000});
+  await demo.getByRole('link', {name:/I have a ring/}).click();
+  assert.equal(await demo.locator('#result').isVisible(), false);
+  assert.equal(await demo.locator('#screen').isVisible(), true);
+  console.log('PASS: calibration geometry, fit and reload, finger validation, method history, lazy loading, and all four sample outcomes.');
 } finally {
   if (browser) await browser.close();
   server.close();
